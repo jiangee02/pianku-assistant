@@ -5,10 +5,10 @@ import shutil
 import subprocess
 import sys
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 
-import fftools
+from core import fftools
 
 DL = os.path.join(BASE, 'testdata', '下载')
 

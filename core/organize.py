@@ -7,8 +7,8 @@ import shutil
 import time
 from collections import Counter, defaultdict
 
-from config import LOG_DIR, UNDO_DIR
-from nameparse import (VIDEO_EXTS, BRACKET_RE, clean_title, extract_episode,
+from .config import LOG_DIR, UNDO_DIR
+from .nameparse import (VIDEO_EXTS, BRACKET_RE, clean_title, extract_episode,
                        normalize_key, looks_like_title, CJK_RE)
 
 # 层级：来源根=0，子夹=1，孙夹=2。孙夹为止可以判定为整包单元
@@ -43,7 +43,7 @@ def iter_video_files(folder, max_depth=6):
 
 
 def default_categories():
-    from config import DEFAULT_TYPE_CATEGORIES
+    from .config import DEFAULT_TYPE_CATEGORIES
     return json.loads(json.dumps(DEFAULT_TYPE_CATEGORIES, ensure_ascii=False))
 
 

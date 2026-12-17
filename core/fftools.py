@@ -87,7 +87,7 @@ _LAST_FLUSH = time.time()
 
 def _cache_path():
     base = os.getenv('APPDATA') or os.path.expanduser('~')
-    from config import APP_NAME
+    from .config import APP_NAME
     d = os.path.join(base, APP_NAME, 'cache')
     try:
         os.makedirs(d, exist_ok=True)

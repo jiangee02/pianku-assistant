@@ -9,10 +9,10 @@ import traceback
 from collections import defaultdict
 from ctypes import wintypes
 
-import errlog
-import fftools
-from nameparse import VIDEO_EXTS, clean_title, normalize_key
-from organize import is_within, write_log
+from . import errlog
+from . import fftools
+from .nameparse import VIDEO_EXTS, clean_title, normalize_key
+from .organize import is_within, write_log
 
 TOLERANCE_SEC = 2.0        # 时长指纹容差（秒）
 FRAME_MAX_DIST = 10        # 画面指纹汉明距离阈值（0-63，越小越像）
@@ -118,7 +118,7 @@ def scan_videos(scope, progress=None, errors=None, should_stop=None):
 
 
 def extract_episode_safe(name):
-    from nameparse import extract_episode_full
+    from .nameparse import extract_episode_full
     try:
         return extract_episode_full(name)
     except Exception:
@@ -173,7 +173,7 @@ def _name_sim(pa, pb):
 
 
 def _key(disp):
-    from nameparse import clean_title, normalize_key
+    from .nameparse import clean_title, normalize_key
     try:
         return normalize_key(clean_title(disp)) if disp else ''
     except Exception:

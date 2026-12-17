@@ -4,7 +4,7 @@ import tkinter as tk
 import tkinter.font as tkfont
 from tkinter import ttk
 
-from ui_theme import T, FONT
+from .ui_theme import T, FONT
 
 
 class DialogMixin:

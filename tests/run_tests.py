@@ -5,21 +5,21 @@ import shutil
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 
 import make_testdata
 from make_testdata import gen, dummy
-from nameparse import (clean_title, normalize_key, extract_episode,
+from core.nameparse import (clean_title, normalize_key, extract_episode,
                        extract_episode_loose, extract_episode_full)
-import organize
-import dedup
-import fftools
+from core import organize
+from core import dedup
+from core import fftools
 import subprocess
-import collate_zh
-import errlog
-import ui_records
-import history
+from core import collate_zh
+from core import errlog
+from ui import ui_records
+from core import history
 
 FAILS = []
 
@@ -936,8 +936,8 @@ def main():
     print('== 7) 失败路径与配置导入导出 ==')
     import json
     import ast
-    import config as cfgmod
-    import history as histmod
+    from core import config as cfgmod
+    from core import history as histmod
 
     # 7a config 读写（全程 monkeypatch 到临时目录，绝不碰本机配置）
     T7 = tempfile.mkdtemp(prefix='og_cfg_')
@@ -1017,9 +1017,9 @@ def main():
     shutil.rmtree(D7, ignore_errors=True)
 
     # 7d 拆分后的关键入口不能漏
-    for fn, names in (('ui_organize.py', ('_on_org_key', '_on_scan_done')),
-                      ('ui_dedup.py', ('_on_dedup_key', '_stop_ded_scan')),
-                      ('ui_settings.py', ('export_settings', 'import_settings'))):
+    for fn, names in (('ui/ui_organize.py', ('_on_org_key', '_on_scan_done')),
+                      ('ui/ui_dedup.py', ('_on_dedup_key', '_stop_ded_scan')),
+                      ('ui/ui_settings.py', ('export_settings', 'import_settings'))):
         with open(os.path.join(BASE, fn), encoding='utf-8') as f:
             tree = ast.parse(f.read())
         defs = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
@@ -1027,8 +1027,8 @@ def main():
 
     # 7e 互为重复的剧要挨着排；资源管理器定位不能用参数列表（含空格会跑回「文档」）
     print('== 7e) 重复剧相邻 / 资源管理器定位 ==')
-    import ui_dedup
-    import ui_widgets
+    from ui import ui_dedup
+    from ui import ui_widgets
     md = ui_dedup.DedupMixin.__new__(ui_dedup.DedupMixin)
     plan8 = {'dramas': [
         {'name': '丙剧', 'locs': [], 'loose': []},
@@ -1045,7 +1045,7 @@ def main():
           f'互为重复的两部剧挨着展示：{order}')
     check(ui_widgets.open_in_explorer(os.path.join(BASE, '不存在的路径_x'), True) is False,
           '路径不存在时不开资源管理器')
-    for fn in ('ui_dedup.py', 'ui_organize.py', 'ui_widgets.py'):
+    for fn in ('ui/ui_dedup.py', 'ui/ui_organize.py', 'ui/ui_widgets.py'):
         with open(os.path.join(BASE, fn), encoding='utf-8') as f:
             code = f.read()
         check("subprocess.Popen(['explorer'" not in code,
@@ -1057,7 +1057,7 @@ def main():
           '百度网盘 不被剥成 百度')
     check(clean_title('微短剧 我的剧 第1集.mp4') == '我的剧',
           '微短剧 不被剥成 微')
-    import config as _config
+    from core import config as _config
     import tempfile as _tempfile
     old_cfg_path = _config.CONFIG_PATH
     td = _tempfile.mkdtemp(prefix='cfg_test_')

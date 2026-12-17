@@ -6,8 +6,8 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
-import organize
-from ui_theme import T, FONT
+from core import organize
+from .ui_theme import T, FONT
 
 
 class RecordsPanelMixin:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""片库整理助手 GUI（tkinter）· v2.66
+"""片库整理助手 GUI（tkinter）· v2.67
 通用文件整理工具 · product/workflow 准则：
 下划线式标签页 + 白色内容面板 + 发丝边框卡片 + 深青绿主色。"""
 import os
@@ -15,26 +15,26 @@ from tkinter import ttk, filedialog, messagebox
 from tkinter.scrolledtext import ScrolledText
 import tkinter.font as tkfont
 
-import collate_zh
-from errlog import write_crash
-from ui_records import RecordsPanelMixin
-from ui_dialogs import DialogMixin
-from ui_history import HistoryMixin
-from ui_motion import MotionMixin
-from ui_organize import OrganizeMixin
-from ui_dedup import DedupMixin
-from ui_settings import SettingsMixin
-import history
-import nameparse
-import organize
-import dedup
-import winfolders
-from config import load_config, load_issue, save_config, CONFIG_PATH, LOG_DIR, UNDO_DIR
+from core import collate_zh
+from core.errlog import write_crash
+from ui.ui_records import RecordsPanelMixin
+from ui.ui_dialogs import DialogMixin
+from ui.ui_history import HistoryMixin
+from ui.ui_motion import MotionMixin
+from ui.ui_organize import OrganizeMixin
+from ui.ui_dedup import DedupMixin
+from ui.ui_settings import SettingsMixin
+from core import history
+from core import nameparse
+from core import organize
+from core import dedup
+from core import winfolders
+from core.config import load_config, load_issue, save_config, CONFIG_PATH, LOG_DIR, UNDO_DIR
 
-from ui_theme import T, FONT, PROGRESS_SPAN
-from ui_widgets import (box, fmt_size, fmt_dur, fmt_fps,
+from ui.ui_theme import T, FONT, PROGRESS_SPAN
+from ui.ui_widgets import (box, fmt_size, fmt_dur, fmt_fps,
                         format_report_brief, chk, radio)
-VERSION = 'v2.66'
+VERSION = 'v2.67'
 
 
 def _enable_dpi_awareness():

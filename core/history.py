@@ -9,7 +9,7 @@ import os
 import time
 from ctypes import wintypes
 
-from config import LOG_DIR, UNDO_DIR
+from .config import LOG_DIR, UNDO_DIR
 
 KEEP_UNDO = 40
 KEEP_LOG_DAYS = 90

@@ -8,15 +8,15 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog, simpledialog
 from tkinter.scrolledtext import ScrolledText
 
-import collate_zh
-import organize
-import nameparse
-from nameparse import normalize_key
-import winfolders
-from config import save_config
-from ui_theme import T, FONT
+from core import collate_zh
+from core import organize
+from core import nameparse
+from core.nameparse import normalize_key
+from core import winfolders
+from core.config import save_config
+from .ui_theme import T, FONT
 
-from ui_widgets import radio, format_report_brief, open_in_explorer
+from .ui_widgets import radio, format_report_brief, open_in_explorer
 
 
 class OrganizeMixin:

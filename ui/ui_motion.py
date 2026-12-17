@@ -2,7 +2,7 @@
 """轻量动效：只动位置 / 透明度 / 颜色，200ms 内，不碰无边框窗口的 alpha。"""
 import tkinter as tk
 
-from ui_theme import T, MOTION
+from .ui_theme import T, MOTION
 
 
 def _mix(c1, c2, t):

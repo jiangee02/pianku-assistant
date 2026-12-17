@@ -5,7 +5,7 @@ import subprocess
 import time
 import tkinter as tk
 
-from ui_theme import T, FONT
+from .ui_theme import T, FONT
 
 
 def box(on):

@@ -6,14 +6,14 @@ import tkinter as tk
 from tkinter import ttk, filedialog
 from tkinter.scrolledtext import ScrolledText
 
-import nameparse
-import history
-import fftools
-import organize
-from config import (save_config, CONFIG_PATH, LOG_DIR, UNDO_DIR,
+from core import nameparse
+from core import history
+from core import fftools
+from core import organize
+from core.config import (save_config, CONFIG_PATH, LOG_DIR, UNDO_DIR,
                     read_config_file, write_config_file, PORTABLE_KEYS)
-from ui_theme import T, FONT
-from ui_widgets import fmt_size
+from .ui_theme import T, FONT
+from .ui_widgets import fmt_size
 
 
 class SettingsMixin:
@@ -403,7 +403,7 @@ class SettingsMixin:
             self.toast('设置保存失败：配置文件不可写，改动只在本次会话有效', 'error')
 
     def reset_settings(self):
-        from config import DEFAULTS
+        from core.config import DEFAULTS
         self.cfg['type_categories'] = dict(DEFAULTS['type_categories'])
         self.cfg['keyword_rules'] = []
         self.cfg['noise_cn_override'] = None

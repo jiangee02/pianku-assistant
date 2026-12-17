@@ -50,11 +50,21 @@ pyinstaller 片库整理助手.spec --noconfirm
 ### 测试
 
 ```bash
-python run_tests.py
+python tests/run_tests.py
 ```
 
-测试会用 `FFmpeg` 合成的示例视频，覆盖整理、改名、关键词、查重分组、回退等核心逻辑。
+测试会用 FFmpeg 合成中性的示例视频，覆盖整理、改名、关键词、查重分组、回退等核心逻辑。
 运行结束后会在 `testdata/` 留下测试素材，可直接删除。
+
+## 目录结构
+
+```
+app.py            启动入口
+core/             核心逻辑：整理、查重、文件解析、配置
+ui/               界面：整理页、查重页、设置页、历史记录
+tests/            自动测试与测试素材生成
+片库整理助手.spec  PyInstaller 打包配置
+```
 
 ## 数据与隐私
 

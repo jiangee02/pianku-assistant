@@ -3,7 +3,7 @@
 import os
 import time
 
-from config import LOG_DIR
+from .config import LOG_DIR
 
 def write_crash(text, where=''):
     """把异常写到 %APPDATA%\\片库整理助手\\logs\\crash.log，失败也不影响主流程"""

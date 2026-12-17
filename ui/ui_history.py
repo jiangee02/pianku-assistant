@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """设置页的历史数据入口：打开日志、先预览后清理旧日志/清单。"""
-import history
-from config import LOG_DIR, UNDO_DIR
+from core import history
+from core.config import LOG_DIR, UNDO_DIR
 
 
 class HistoryMixin:

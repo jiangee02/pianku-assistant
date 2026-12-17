@@ -5,13 +5,13 @@ import threading
 import tkinter as tk
 from tkinter import ttk, filedialog
 
-import collate_zh
-import dedup
-import organize
-from config import save_config
-from ui_theme import T, FONT, PROGRESS_SPAN
+from core import collate_zh
+from core import dedup
+from core import organize
+from core.config import save_config
+from .ui_theme import T, FONT, PROGRESS_SPAN
 
-from ui_widgets import box, fmt_size, fmt_dur, fmt_fps, open_in_explorer
+from .ui_widgets import box, fmt_size, fmt_dur, fmt_fps, open_in_explorer
 
 
 class DedupMixin:
