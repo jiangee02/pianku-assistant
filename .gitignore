@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 构建产物
+build/
+build_*/
+dist/
+dist_*/
+*.spec.bak
+*.exe
+*.7z
+*.zip
+*.log
+
+# 随包工具（体积大，自行下载 ffmpeg/ffprobe 放到根目录）
+ffmpeg.exe
+ffprobe.exe
+
+# 本地测试数据与临时产物
+testdata/
+*.bak
+config.json.corrupt-*
+
+# 本地文档 / 调试脚本（不上传）
+交接文档.md
+使用说明.md
+本轮优化改动说明.md
+_smoke.py
+诊断_跨剧查重.py
+.screenshots/
+
+# 编辑器
+.vscode/
+.idea/
